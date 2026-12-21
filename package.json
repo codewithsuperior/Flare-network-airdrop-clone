@@ -1,0 +1,17 @@
+{
+  "name": "flare-network-airdrop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static clone of the Flare FlareDrops guide page (practice/educational build).",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "flare",
+    "flaredrops",
+    "clone",
+    "static-site"
+  ],
+  "license": "MIT"
+}

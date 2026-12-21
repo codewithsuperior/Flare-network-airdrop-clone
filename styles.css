@@ -240,6 +240,8 @@ h1, h2, h3 { font-family: "Satoshi", sans-serif; line-height: 1.15; letter-spaci
 }
 .news-hex { position: absolute; right: -8%; top: 50%; transform: translateY(-50%); height: 118%; width: auto; opacity: .95; }
 .news-brand { position: relative; z-index: 1; height: 34px; width: auto; margin-left: 28px; }
+.news-brands { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; margin-left: 28px; align-items: flex-start; }
+.news-partner { height: 26px; width: auto; display: block; }
 .news-card h3 { font-size: 20px; margin: 18px 0 12px; line-height: 1.25; color: var(--text); }
 .news-meta { display: flex; align-items: center; gap: 16px; }
 .news-card .news-tag { color: var(--pink); font-family: "Flare Pixel", var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
