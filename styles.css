@@ -229,7 +229,10 @@ h1, h2, h3 { font-family: "Satoshi", sans-serif; color: var(--heading); font-wei
   .drops-grid { grid-template-columns: repeat(3, 1fr); }
   .yt { grid-template-columns: 1fr; min-height: 0; }
   .yt-right { display: none; }
-  .yt-title { font-size: 30px; }
+  .yt-left { padding: 28px 24px 72px; }
+  .yt-title { font-size: 28px; }
+  .yt-play { top: auto; left: 24px; bottom: 22px; transform: none; width: 56px; height: 40px; }
+  .yt-play::after { left: 22px; top: 11px; border-left-width: 17px; border-top-width: 9px; border-bottom-width: 9px; }
   .news-grid, .footer-grid { grid-template-columns: 1fr; }
   .cta-para { display: none; }
 }
