@@ -11,9 +11,9 @@
 <body>
   <a class="skip-link" href="#mainContent">Skip to content</a>
 
-  <!-- ================= HEADER / NAV ================= -->
-  <header class="site-header" id="siteHeader">
-    <div class="header-inner">
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
       <a class="logo" href="/" aria-label="Flare home">
         <img src="assets/img/flare-logo.svg" alt="Flare" />
       </a>
@@ -95,18 +95,17 @@
                 <a href="/news/category/past-events">Past Events</a>
                 <a href="/events">Upcoming Events</a>
               </div>
-              <div class="mega-col promo">
-                <span class="mega-head">Subscribe to the Flare Newsletter</span>
-                <img class="promo-img" src="assets/img/newsletter_nav_widget.png" alt="" aria-hidden="true" />
-                <a class="btn btn-pink" href="/sign-up">Subscribe</a>
-              </div>
             </div>
           </li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-outline" href="/sign-up">Subscribe</a>
+        <button class="search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+          </svg>
+        </button>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -119,146 +118,152 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
-          <p class="eyebrow">Get FlareDrops</p>
+          <h2 class="eyebrow">Get FlareDrops</h2>
           <h1>Hold wrapped FLR to earn monthly rewards.</h1>
-          <a class="btn btn-pink lg" href="https://portal.flare.network/">Claim rewards on Flare Portal</a>
+          <a class="btn btn-pink" href="https://portal.flare.network/">Claim rewards on Flare Portal <span class="arr">&#8599;</span></a>
         </div>
         <div class="hero-art">
-          <img class="hero-img" src="assets/img/flaredrop_4x.png" alt="Flaredrop parachute" />
+          <img src="assets/img/flaredrop_4x.png" alt="Flaredrop parachute" />
         </div>
       </div>
-
-      <nav class="toc" aria-label="On this page">
-        <span class="toc-title">On this page</span>
-        <a href="#rewards-with-flare">Rewards with Flare</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#claim-rewards">Claim rewards</a>
-        <a href="#set-up-autoclaiming">Set up autoclaiming</a>
-      </nav>
     </section>
 
-    <div class="container content">
-      <!-- ================= ALERT ================= -->
-      <div class="alert" role="alert">
-        <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-          <line x1="12" y1="9" x2="12" y2="13"></line>
-          <line x1="12" y1="17" x2="12.01" y2="17"></line>
-        </svg>
-        <div>
-          <h2>FLAREDROPS HAVE ENDED</h2>
-          <p>FlareDrops concluded on January 30, 2026, completing the 36-month distribution schedule defined under FIP.01. WFLR, rFLR and staked FLR no longer earn FlareDrop rewards. Protocol-level rewards (FTSO delegation, FLR staking and FAssets agent participation) continue.</p>
-          <a href="/news/beyond-flaredrops-flr-enters-operational-utility-era">Learn more about FLR's utility and structural consumption phase →</a>
+    <!-- ================= CONTENT (TOC + body) ================= -->
+    <div class="container layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <nav>
+          <a href="#rewards-with-flare" class="is-active">Rewards with Flare</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#claim-rewards">Claim rewards</a>
+          <a href="#set-up-autoclaiming">Set up autoclaiming</a>
+        </nav>
+      </aside>
+
+      <div class="content">
+        <!-- Alert -->
+        <div class="alert" role="alert">
+          <h2 class="alert-title">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            FLAREDROPS HAVE ENDED
+          </h2>
+          <p>FlareDrops concluded on January 30, 2026, completing the 36-month distribution schedule defined under FIP.01.</p>
+          <p>Wrapped FLR (WFLR), reward FLR (rFLR) and staked FLR no longer accrue FlareDrop rewards. However, protocol-level rewards remain unchanged. Users can continue to earn rewards for FTSO delegation, FLR staking, and FAssets agent participation.</p>
+          <p>Learn more about <a href="/news/beyond-flaredrops-flr-enters-operational-utility-era">FLR's utility and structural consumption phase.</a></p>
         </div>
-      </div>
 
-      <!-- ================= REWARDS WITH FLARE ================= -->
-      <section id="rewards-with-flare" class="section">
-        <h2>Rewards with Flare</h2>
-        <p>Community members play a central role in securing the network and powering its data protocols. By delegating or staking FLR, participants can compound their rewards over time while helping keep Flare decentralized.</p>
-      </section>
+        <!-- Rewards with Flare -->
+        <section id="rewards-with-flare" class="block">
+          <h2>Rewards with Flare</h2>
+          <p>Actively participate in securing and growing Flare while simultaneously earning rewards. Compound your rewards by delegating or staking FLR.</p>
+        </section>
 
-      <!-- ================= FLAREDROPS ================= -->
-      <section class="section">
-        <div class="split">
-          <div>
+        <!-- FlareDrops -->
+        <section class="block split">
+          <div class="split-text">
             <h2>FlareDrops</h2>
-            <p>FlareDrops delivered 36 monthly distributions totaling 24.2 billion FLR, claimable by members who wrapped their FLR or staked to a Flare validator.</p>
-            <p>Every 30 days, roughly 670 million FLR was split among participants based on their WFLR plus staked FLR. Claims had to be made within 67 days; after that, unclaimed FLR was burned.</p>
+            <p>36 monthly FlareDrops totaling 24.2 billion FLR can be claimed by community members who have wrapped their FLR or staked to a Flare validator.</p>
+            <p>Every 30 days, approximately 670 million FLR are divided among network participants based on their combined wrapped FLR (WFLR) and staked FLR. FlareDrops need to be claimed within 67 days, after which any remaining FLR is burnt.</p>
           </div>
-          <figure class="donut-fig">
+          <figure class="split-media donut">
             <img src="assets/img/community-rewards.webp" alt="Community Rewards Allocation: 59.3% of all 24.2 billion FLR" />
-            <figcaption>Community Rewards Allocation</figcaption>
           </figure>
-        </div>
-      </section>
+        </section>
 
-      <!-- ================= FLAREDROPS DATES ================= -->
-      <section class="section">
-        <h2>FlareDrops Dates</h2>
-        <div class="stats">
-          <div class="stat">
-            <span class="stat-label">Awarded to Date</span>
-            <span class="stat-value">24.2b</span>
+        <!-- FlareDrops Dates -->
+        <section class="block">
+          <h3 class="sub">FlareDrops Dates</h3>
+          <div class="stats">
+            <div class="stat stat-box">
+              <span class="stat-label"><span class="box-ico"></span> Awarded to Date</span>
+              <span class="stat-value"><img class="flr-ico" src="assets/img/flare-mark.svg" alt="" />24.2b</span>
+            </div>
+            <div class="stat stat-mid">
+              <span class="stat-label">Next FlareDrop</span>
+              <span class="stat-big">No upcoming drop dates found.</span>
+            </div>
+            <div class="stat stat-box">
+              <span class="stat-label"><span class="box-ico filled"></span> To be Awarded</span>
+              <span class="stat-value"><img class="flr-ico" src="assets/img/flare-mark.svg" alt="" />0.0b</span>
+            </div>
           </div>
-          <div class="stat">
-            <span class="stat-label">Next FlareDrop</span>
-            <span class="stat-value small">No upcoming drop dates found.</span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">To be Awarded</span>
-            <span class="stat-value">0.0b</span>
-          </div>
-        </div>
 
-        <div class="year-tabs" role="tablist" aria-label="Filter drops by year">
-          <button class="year-tab is-active" role="tab" data-year="2023">2023</button>
-          <button class="year-tab" role="tab" data-year="2024">2024</button>
-          <button class="year-tab" role="tab" data-year="2025">2025</button>
-          <button class="year-tab" role="tab" data-year="2026">2026</button>
-        </div>
-        <p class="caption">Claimable every 30 days UTC. Unclaimed tokens burned after 67 days.</p>
+          <div class="timeline" id="timeline" aria-hidden="true"></div>
+          <div class="timeline-years"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
 
-        <ul class="drops-list" id="dropsList"><!-- populated by script.js --></ul>
-      </section>
+          <p class="caption">Claimable every 30 days UTC. Unclaimed tokens burned after 67 days.</p>
 
-      <!-- ================= CRITERIA ================= -->
-      <section class="section">
-        <div class="split">
-          <div>
-            <h3>Criteria</h3>
+          <ul class="drops-grid" id="dropsList"></ul>
+        </section>
+
+        <!-- Criteria -->
+        <section class="block split">
+          <div class="split-text">
+            <h3 class="sub">Criteria</h3>
             <ol class="criteria">
               <li>FlareDrops allocations each month are based on the combined total of WFLR held and FLR staked on the P-Chain.</li>
-              <li>Three random blocks are chosen during the 23 days before claim day to calculate average holdings — the "holdings calculation period".</li>
-              <li>A wallet's monthly claimable share is based on its relative share of all WFLR and staked FLR in circulation.</li>
-              <li>No Flare-related entity, employee or founder may use their token allocation to claim FlareDrops.</li>
+              <li>Three random blocks are chosen during the 23 days prior to claim day to calculate the average holdings of all wallets. This period is called the &ldquo;holdings calculation period&rdquo;.</li>
+              <li>The number of FlareDrops tokens that a wallet can claim in any month is based on its relative share of all WFLR and staked FLR in circulation.</li>
+              <li>No Flare related entity, employee or founder may use their token allocation to claim a portion of the FlareDrops.</li>
             </ol>
           </div>
-          <figure class="awards-fig">
+          <figure class="split-media awards">
             <img src="assets/img/awards.png" alt="Stack of award discs" />
           </figure>
-        </div>
-      </section>
+        </section>
 
-      <!-- ================= HOW IT WORKS ================= -->
-      <section id="how-it-works" class="section">
-        <h2>How it works</h2>
+        <!-- How it works -->
+        <section id="how-it-works" class="block">
+          <h2>How it works</h2>
+          <a class="yt" href="https://www.youtube.com/@Flare_Networks" target="_blank" rel="noopener">
+            <div class="yt-left"><span class="yt-kicker">Flare Networks</span><span class="yt-title">Introduction to FlareDrops</span></div>
+            <div class="yt-right"><img src="assets/img/flaredrop.png" alt="" /></div>
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-watch">Watch on YouTube</span>
+          </a>
+        </section>
 
-        <div id="claim-rewards" class="subsection">
-          <h3>Claim rewards</h3>
-          <p>Claim in the Flare Portal: connect your account and your claimable awards appear. Click claim and complete the transaction. You can also claim via the Block Explorer.</p>
-        </div>
+        <section id="claim-rewards" class="block">
+          <h2>Claim rewards</h2>
+          <p>You can claim Flare in the Flare Portal or in the Block Explorer. In the Flare Portal, when you connect to your account your claimable awards are displayed. Just click the claim button and complete the transaction.</p>
+          <a class="yt" href="https://www.youtube.com/@Flare_Networks" target="_blank" rel="noopener">
+            <div class="yt-left"><span class="yt-kicker">Getting Started</span><span class="yt-title">Wrap, Delegate and Claim</span></div>
+            <div class="yt-right"><img src="assets/img/flaredrop.png" alt="" /></div>
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-watch">Watch on YouTube</span>
+          </a>
+        </section>
 
-        <div id="set-up-autoclaiming" class="subsection">
-          <h3>Set up autoclaiming</h3>
-          <p><strong>Bifrost Wallet:</strong> open FLR or WFLR, tap the three dots at top right, choose "delegate", tap "view more" in rewards and follow the prompts. See the support article to set up autoclaiming in the app.</p>
-          <p><strong>Flare Portal:</strong> manually enter an executor's Flare address. A Bifrost executor option is available — copy the Bifrost Claim Bot address and paste it into the Flare Portal.</p>
-          <figure class="howto-fig">
-            <img src="assets/img/flaredrop.png" alt="Flaredrop parachute" />
-          </figure>
-          <a class="btn btn-pink lg" href="https://portal.flare.network/">Claim rewards via the Flare Portal</a>
-        </div>
-      </section>
-
-      <!-- ================= PREV / NEXT ================= -->
-      <nav class="guide-nav" aria-label="Guide pagination">
-        <a class="guide-card" href="/wallets">
-          <span>Previous Guide</span>
-          <strong>Wallets</strong>
-        </a>
-        <a class="guide-card next" href="/delegate-and-stake">
-          <span>Next Guide</span>
-          <strong>Delegate and Stake</strong>
-        </a>
-      </nav>
+        <section id="set-up-autoclaiming" class="block">
+          <h2>Set up autoclaiming</h2>
+          <p>If you use Bifrost Wallet, you can easily <a href="https://support.bifrostwallet.com" target="_blank" rel="noopener">set up autoclaiming in the app <span class="arr">&#8599;</span></a>. Click on &quot;FLR&quot; or &quot;WFLR&quot; in the wallet, click on the three dots at the top right and press &quot;delegate&quot;, then tap &quot;view more&quot; in the rewards section and follow the prompts.</p>
+          <p>You can also set up autoclaiming using the Flare Portal, but this will require manually obtaining and inputting an executors&rsquo; Flare address. You can also use the <a href="https://portal.flare.network" target="_blank" rel="noopener">Bifrost Wallet executor <span class="arr">&#8599;</span></a>. Copy the Bifrost Claim Bot address and head to the Flare Portal.</p>
+          <a class="yt" href="https://www.youtube.com/@Flare_Networks" target="_blank" rel="noopener">
+            <div class="yt-left"><span class="yt-kicker">Getting Started</span><span class="yt-title">Autoclaim FTSO Rewards &amp; FlareDrops</span></div>
+            <div class="yt-right"><img src="assets/img/flaredrop.png" alt="" /></div>
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-watch">Watch on YouTube</span>
+          </a>
+        </section>
+      </div>
     </div>
+
+    <!-- ================= CTA BAND ================= -->
+    <section class="cta-band">
+      <img class="cta-para left" src="assets/img/flaredrop.png" alt="" aria-hidden="true" />
+      <a class="btn btn-pink lg" href="https://portal.flare.network/">Claim rewards via the Flare Portal <span class="arr">&#8599;</span></a>
+      <img class="cta-para right" src="assets/img/flaredrop_4x.png" alt="" aria-hidden="true" />
+    </section>
 
     <!-- ================= RELATED NEWS ================= -->
     <section class="news-section">
       <div class="container">
         <div class="news-head">
           <h2>Related News</h2>
-          <a href="/news">View All Flare News →</a>
+          <a href="/news">View All Flare News <span class="arr">&#8594;</span></a>
         </div>
         <div class="news-grid">
           <a class="news-card" href="/news/flares-path-to-post-quantum">
@@ -297,16 +302,17 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="/" aria-label="Flare home">
+        <div class="footer-logo">
           <img src="assets/img/flare-logo.svg" alt="Flare" />
-        </a>
+          <span class="footer-tag">The blockchain for data</span>
+        </div>
         <div class="footer-meta">
           <button class="contrast-toggle" id="contrastToggle">High Contrast</button>
           <a href="/resources/technical-support">Support</a>
           <a href="https://drive.google.com">Brand Assets</a>
           <a href="/privacy-policy">Terms &amp; Conditions</a>
           <a href="/uk-disclaimer">UK Disclaimer</a>
-          <span class="copyright">© Flare 2026</span>
+          <span class="copyright">&copy; Flare 2026</span>
         </div>
         <div class="socials" aria-label="Social links">
           <a href="https://github.com/flare-foundation" aria-label="GitHub">GH</a>
@@ -322,19 +328,19 @@
 
       <div class="footer-col">
         <span class="footer-head">Explore</span>
-        <a href="https://flare-explorer.flare.network">Flare Block Explorer</a>
-        <a href="https://portal.flare.network">Flare Portal</a>
-        <a href="https://flare-systems-explorer.flare.network">Systems Explorer</a>
-        <a href="https://dev.flare.network">Developer Hub</a>
+        <a href="https://flare-explorer.flare.network">Flare Block Explorer <span class="arr">&#8599;</span></a>
+        <a href="https://portal.flare.network">Flare Portal <span class="arr">&#8599;</span></a>
+        <a href="https://flare-systems-explorer.flare.network">Systems Explorer <span class="arr">&#8599;</span></a>
+        <a href="https://dev.flare.network">Developer Hub <span class="arr">&#8599;</span></a>
       </div>
 
       <div class="footer-col">
         <span class="footer-head">Flare</span>
-        <a href="https://merch.flare.network">Flare Store</a>
+        <a href="https://merch.flare.network">Flare Store <span class="arr">&#8599;</span></a>
         <a href="/careers">Careers</a>
         <a href="/sign-up">Newsletter</a>
         <a href="/whitepapers">Whitepapers</a>
-        <a href="https://dev.flare.network/support/flr">FLR</a>
+        <a href="https://dev.flare.network/support/flr">FLR <span class="arr">&#8599;</span></a>
       </div>
     </div>
   </footer>
