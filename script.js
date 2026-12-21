@@ -27,9 +27,29 @@ if (list) {
   list.innerHTML = DROPS.map(
     (d) =>
       `<li class="drop"><span class="date">${d.label}</span>` +
-      `<span class="amt"><img src="assets/img/flare-mark.svg" alt="" />${d.amount}</span></li>`
+      `<span class="amt"><img src="assets/img/flare-mark-disc.svg" alt="" />${d.amount}</span></li>`
   ).join("");
 }
+
+// ---------- YouTube facades: click to load the real embed ----------
+document.querySelectorAll(".yt[data-ytid]").forEach((yt) => {
+  const play = () => {
+    const id = yt.dataset.ytid;
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    iframe.title = yt.getAttribute("aria-label") || "YouTube video";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    iframe.className = "yt-frame";
+    yt.classList.add("playing");
+    yt.innerHTML = "";
+    yt.appendChild(iframe);
+  };
+  yt.addEventListener("click", play);
+  yt.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); }
+  });
+});
 
 // ---------- Mobile menu ----------
 const menuToggle = document.getElementById("menuToggle");
