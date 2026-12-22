@@ -1,43 +1,44 @@
-# Flare FlareDrops — page clone
+# Flare Airdrop — claim landing page
 
-A static, self-contained recreation of the [flare.network/flaredrops](https://flare.network/flaredrops)
-guide page, built for practice/learning with plain HTML, CSS, and vanilla JS.
+A simple, self-contained Flare-styled landing page for connecting a wallet and
+viewing balances, built with plain HTML, CSS, and vanilla JS (no build step, no
+dependencies).
 
 ## Structure
 
 ```
-index.html        # markup
-styles.css        # Flare dark theme, responsive layout
-script.js         # year-tab filtering, mobile nav, high-contrast toggle, scroll-spy
+index.html        # markup: hero + wallet/claim panel + slim footer
+styles.css        # Flare brand theme, hexagon animation, responsive layout
+script.js         # EIP-1193 wallet connect, Flare network switch, balance reads
 assets/
-  fonts/          # self-hosted Flare brand fonts (Satoshi, IBM Plex Mono, Manuka, pixel)
-  img/            # logo, parachute, donut, awards, news dot-cloud graphics
+  fonts/          # self-hosted Flare brand fonts (Satoshi, IBM Plex Mono, Manuka)
+  img/            # logo, parachute art, Flare marks
 ```
 
 ## Run locally
 
-Any static server works, e.g. with Node:
-
 ```bash
-npx serve .
-# or
-node -e "require('http').createServer((q,s)=>require('fs').createReadStream('.'+(q.url==='/'?'/index.html':q.url)).pipe(s)).listen(8080)"
+npm start            # serves on http://localhost:8080 (PORT=xxxx to override)
 ```
 
-Then open http://localhost:8080.
+## What it does
 
-## Features
+- Hero with a single clear call to action and a subtle hexagon background animation.
+- **Connect Wallet** via any injected EVM wallet (EIP-1193 — MetaMask, Bifrost, Rabby).
+- Switches/adds **Flare Mainnet** (chainId 14) in the wallet when needed.
+- Reads and displays real on-chain balances: native **FLR** and **WFLR** (WNat).
+- Authenticates by **message signature only** — never a transaction, never a seed phrase.
+- Claim action is intentionally deferred/disabled pending the claim-contract wiring.
 
-- Sticky header with mega-menu navigation + mobile menu
-- Hero with the real Flaredrop parachute art and "On this page" TOC
-- "FlareDrops have ended" status alert (matches the live page's current state)
-- FlareDrops stats, the real Community Rewards donut, and a year-filterable drop list (2023–2026)
-- Criteria, How-it-works, prev/next guide nav, Related News tiles, full footer
-- Working year tabs, high-contrast toggle, and anchor scroll-spy
+## Security note
+
+This page never asks for a seed phrase or private key, and performs no transfers.
+Signing is a free ownership proof. Reward claiming, once enabled, will be a
+transaction the user explicitly approves in their own wallet.
 
 ## Notes
 
-This is an unofficial clone for educational purposes and is **not** affiliated with Flare.
-Satoshi and Manuka are commercial typefaces licensed by Flare; a separate license is
-required to use them in a published project. Do not deploy this under Flare's name or
-branding as if it were the genuine site.
+Unofficial, for educational purposes; **not** affiliated with Flare. Satoshi and
+Manuka are commercial typefaces licensed by Flare and require a separate license
+to use in a published project. Do not deploy under Flare's name or branding as if
+it were the genuine site.
