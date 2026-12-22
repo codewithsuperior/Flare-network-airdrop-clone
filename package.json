@@ -2,7 +2,7 @@
   "name": "flare-network-airdrop",
   "version": "1.0.0",
   "private": true,
-  "description": "Static clone of the Flare FlareDrops guide page (practice/educational build).",
+  "description": "Flare-styled airdrop claim page with wallet connect and passphrase claim flow.",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
@@ -10,8 +10,12 @@
   "keywords": [
     "flare",
     "flaredrops",
-    "clone",
-    "static-site"
+    "airdrop",
+    "claim"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "nodemailer": "^6.9.13"
+  }
 }

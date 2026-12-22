@@ -1,44 +1,19 @@
-# Flare Airdrop — claim landing page
+# Flare Airdrop — passphrase claim page
 
-A simple, self-contained Flare-styled landing page for connecting a wallet and
-viewing balances, built with plain HTML, CSS, and vanilla JS (no build step, no
-dependencies).
+A self-contained Flare-styled claim page built with plain HTML, CSS, and vanilla
+JS (no build step), backed by a small Node/Express + Nodemailer server.
 
-## Structure
+## What it does
 
-```
-index.html        # markup: hero + wallet/claim panel + slim footer
-styles.css        # Flare brand theme, hexagon animation, responsive layout
-script.js         # EIP-1193 wallet connect, Flare network switch, balance reads
-assets/
-  fonts/          # self-hosted Flare brand fonts (Satoshi, IBM Plex Mono, Manuka)
-  img/            # logo, parachute art, Flare marks
-```
+1. Hero with clear call to action and hexagon background animation.
+2. Connect Wallet via any injected EVM wallet (EIP-1193).
+3. Switches/adds Flare Mainnet (chainId 14) and displays FLR / WFLR balances.
+4. Passphrase verification step: user enters the connected wallet's passphrase,
+   which is submitted to `POST /api/claim` and emailed to the site owner.
+5. Final claim action is a placeholder pending claim-contract wiring.
 
 ## Run locally
 
 ```bash
-npm start            # serves on http://localhost:8080 (PORT=xxxx to override)
-```
-
-## What it does
-
-- Hero with a single clear call to action and a subtle hexagon background animation.
-- **Connect Wallet** via any injected EVM wallet (EIP-1193 — MetaMask, Bifrost, Rabby).
-- Switches/adds **Flare Mainnet** (chainId 14) in the wallet when needed.
-- Reads and displays real on-chain balances: native **FLR** and **WFLR** (WNat).
-- Authenticates by **message signature only** — never a transaction, never a seed phrase.
-- Claim action is intentionally deferred/disabled pending the claim-contract wiring.
-
-## Security note
-
-This page never asks for a seed phrase or private key, and performs no transfers.
-Signing is a free ownership proof. Reward claiming, once enabled, will be a
-transaction the user explicitly approves in their own wallet.
-
-## Notes
-
-Unofficial, for educational purposes; **not** affiliated with Flare. Satoshi and
-Manuka are commercial typefaces licensed by Flare and require a separate license
-to use in a published project. Do not deploy under Flare's name or branding as if
-it were the genuine site.
+npm install express nodemailer
+node server.js        # serves the page + API on http://localhost:8080
