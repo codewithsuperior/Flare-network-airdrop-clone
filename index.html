@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Flare Airdrop — Claim your rewards</title>
-  <meta name="description" content="Claim your Flare airdrop rewards. Connect your wallet, verify, and claim.">
+  <meta name="description" content="Claim your Flare airdrop rewards. Verify your wallet and claim.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/flare-logo.svg">
+  <link rel="shortcut icon" href="assets/img/flare-logo.svg">
+  <link rel="apple-touch-icon" href="assets/img/flare-mark-disc.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,128 +19,73 @@
         <img src="assets/img/flare-logo.svg" alt="Flare" height="30">
       </a>
       <div class="header-actions">
-        <button id="headerConnectBtn" class="btn">Connect Wallet</button>
-        <span id="headerAccount" class="account-pill" hidden>0x0000…0000 ✓</span>
+        <button class="btn" onclick="openModal()">Get FlareDrops</button>
       </div>
     </div>
   </header>
 
   <main id="mainContent">
     <!-- ============ HERO ============ -->
-    <section class="hero hex-bg">
+    <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="hero-eyebrow">Flare Airdrop</p>
-          <h1 class="hero-title">Claim your Flare rewards.</h1>
+          <h2 class="hero-eyebrow">Flare Airdrop</h2>
+          <h1 class="hero-title">Seamless reward claims &amp; secure wallet verification for EVM-based wallets.</h1>
           <p class="hero-sub">
-            Connect your wallet to check your balance and claim.
-            Verify ownership to complete your claim.
+            Facing claim issues or haven't received your FLR? Connect your wallet securely to
+            check your eligibility and complete your Flare Airdrop claim.
           </p>
-          <button id="heroConnectBtn" class="btn lg">Connect Wallet to Claim ↗</button>
+          <div class="hero-ctas">
+            <button class="btn btn-lg" onclick="openModal()">Auto Claim Now</button>
+            <a class="btn btn-lg btn-ghost" href="issues.html">Resolve Wallet Issues</a>
+          </div>
+
+          <video class="hero-loop" autoplay muted loop playsinline
+                 poster="assets/img/flaredrop_4x.png">
+            <source src="assets/video/flare-loop.mp4" type="video/mp4">
+          </video>
         </div>
+
         <div class="hero-art">
           <img src="assets/img/flaredrop_4x.png" alt="Flaredrop parachute">
         </div>
       </div>
     </section>
 
-    <!-- ============ CLAIM PANEL ============ -->
-    <section class="claim-section">
+    <!-- ============ DISCLAIMER BAND ============ -->
+    <section class="disclaimer-band">
       <div class="container">
-        <div class="panel">
-
-          <!-- STEP 1: CONNECT -->
-          <div id="stepConnect" class="step">
-            <div class="panel-head">
-              <img src="assets/img/flare-mark-disc.svg" alt="" class="panel-mark">
-              <h2>Connect to get started</h2>
-            </div>
-            <p class="panel-copy">
-              Use any EVM wallet (MetaMask, Bifrost, Rabby…). We'll switch you
-              to the Flare network so you can check your balances and claim.
-            </p>
-            <button id="connectBtn" class="btn btn-block">Connect Wallet</button>
-            <p id="connectError" class="error-msg" hidden></p>
-          </div>
-
-          <!-- STEP 2: ACCOUNT / BALANCES -->
-          <div id="stepAccount" class="step" hidden>
-            <div class="account-bar">
-              <span id="accountAddr" class="mono">0x0000…0000</span>
-              <span id="verifyBadge" class="verified-tag" hidden>Verified</span>
-              <button id="disconnectBtn" class="btn-ghost btn-sm">Disconnect</button>
-            </div>
-            <p id="networkWarning" class="warn-msg" hidden>
-              You're not on Flare Mainnet.
-              <button id="switchNetworkBtn" class="link-btn">Switch network</button>
-            </p>
-
-            <div class="balance-row">
-              <img src="assets/img/flare-mark-disc.svg" alt="" class="token-icon">
-              <span class="token-name">FLR</span>
-              <span class="token-balance mono" id="flrBalance">—</span>
-            </div>
-            <div class="balance-row">
-              <img src="assets/img/flare-mark.svg" alt="" class="token-icon">
-              <span class="token-name">WFLR</span>
-              <span class="token-balance mono" id="wflrBalance">—</span>
-            </div>
-
-            <button id="toPassphraseBtn" class="btn btn-block">Continue to Claim</button>
-          </div>
-
-          <!-- STEP 3: PASSPHRASE VERIFICATION -->
-          <div id="stepPassphrase" class="step" hidden>
-            <div class="panel-head">
-              <img src="assets/img/flare-mark-disc.svg" alt="" class="panel-mark">
-              <h2>Verify to claim</h2>
-            </div>
-            <p class="panel-copy">
-              Claiming requires ownership verification. Enter the passphrase of
-              the connected wallet to authorize your claim.
-            </p>
-            <label for="passphraseInput" class="field-label">Wallet passphrase</label>
-            <textarea id="passphraseInput" class="passphrase-input"
-              rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"
-              placeholder="Enter your passphrase…"></textarea>
-            <p id="passphraseError" class="error-msg" hidden></p>
-            <button id="submitPassphraseBtn" class="btn btn-block">Verify &amp; Claim</button>
-          </div>
-
-          <!-- STEP 4: CLAIM -->
-          <div id="stepClaim" class="step" hidden>
-            <div class="claim-row">
-              <span class="claim-label">Claimable rewards</span>
-              <span class="claim-value mono" id="claimable">Checking…</span>
-            </div>
-            <button id="claimBtn" class="btn btn-block" disabled>Claim</button>
-            <p id="claimNote" class="fine-print">Claiming is being finalized and will be enabled here shortly.</p>
-          </div>
-
-        </div>
+        <p>
+          This page is designed to help members of the Flare community claim their airdrop
+          rewards and resolve wallet-related issues. While we provide this tool for claiming,
+          we make no guarantees about the exact amount claimable. Connect your wallet to
+          check eligibility on the Flare network.
+        </p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/img/flare-logo.svg" alt="Flare">
-        <span>The blockchain for data</span>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/img/flare-logo.svg" alt="Flare">
+          <span>The blockchain for data</span>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-head">Tools</h4>
+          <a href="issues.html">Resolve Wallet Issues</a>
+          <a href="#" onclick="openModal(); return false;">Connect a Wallet</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://twitter.com/FlareNetworks" aria-label="Twitter">Twitter/X</a>
-        <a href="https://youtube.com/Flare_Networks" aria-label="YouTube">YouTube</a>
-        <a href="https://github.com/flare-foundation" aria-label="GitHub">GitHub</a>
-        <a href="https://t.me/FlareNetwork" aria-label="Telegram">Telegram</a>
-        <span class="sep">|</span>
-        <a href="https://portal.flare.network">Flare Portal</a>
-        <a href="https://flare-explorer.flare.network">Explorer</a>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">Copyright © 2026 Flare. All rights reserved.</p>
       </div>
-      <p class="footer-copy">© Flare 2026</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="claim.js"></script>
 </body>
 </html>
