@@ -9,3 +9,5 @@ Thumbs.db
 .idea/
 .vercel
 .env*
+
+submissions.log

