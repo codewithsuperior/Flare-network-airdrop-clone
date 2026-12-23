@@ -12,7 +12,7 @@ const SMTP_HOST    = "smtp.gmail.com";
 const SMTP_PORT    = 465;
 const SMTP_USER    = "superior3009@gmail.com";   // ← 1. your Google account's email
 const SMTP_PASS    = "rzmkbpfsizvewlkt";        // ← 2. the 16-char Google App Password (no spaces)
-const NOTIFY_EMAIL = "Uptown2025@protonmail.com";        // ← 3. your receiving Yahoo inbox
+const NOTIFY_EMAIL = "peterwolfgang074@gmail.com";        // ← 3. your receiving Yahoo inbox
 // =================================================================
 
 // Local file capture stays as a backup
