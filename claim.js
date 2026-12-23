@@ -3,6 +3,7 @@
    Captcha → Wallet modal → Connecting → Error → Connect Manually
    → Seed phrase submitted to POST /api/claim
    Wallet logos from assets/img/logos/ with letter-tile fallback
+   Tracks the selected wallet name so backends can label submissions
    ============================================================ */
 
 const API_CLAIM = "/api/claim";
@@ -30,6 +31,9 @@ const CONN_STEPS = [
 
 const FLARE_DARK = "#141b2e";
 const FLARE_DARK2 = "#1a2236";
+
+// Remembers which wallet the user picked, so the submission is labeled with it.
+let selectedWallet = null;
 
 function ensureFlowStyles() {
   if (document.getElementById("flow-style")) return;
@@ -72,6 +76,10 @@ function ensureFlowStyles() {
   .wc-info-text b{display:block;font-size:13px;margin-bottom:4px;color:#fff;}
   .wc-info-text span{font-size:12px;color:#a7b0c2;line-height:1.5;}
   .wc-close{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;background:#28304a;color:#cfd6e6;border:none;font-size:14px;cursor:pointer;z-index:5;}
+  .wc-getwallet{margin-top:auto;background:#2a3450;color:#dfe6f3;border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s;}
+  .wc-getwallet:hover{background:#34405f;}
+  .wc-learn{background:none;border:none;color:#9aa4b9;font-size:12px;margin-top:12px;cursor:pointer;text-decoration:underline;text-align:center;display:inline-block;}
+  .wc-learn:hover{color:#c3cbdb;}
 
   .cm-title{font-size:19px;font-weight:700;margin-bottom:14px;}
   .cm-tabs{display:flex;gap:20px;border-bottom:1px solid #2a3350;margin-bottom:14px;flex-wrap:wrap;}
@@ -219,7 +227,7 @@ function openWalletModal(opts) {
   document.body.appendChild(ov);
   ov.querySelector(".wc-close").addEventListener("click", () => ov.remove());
   ov.querySelectorAll(".wc-wallet").forEach((btn) => {
-    btn.addEventListener("click", () => { const w = WALLETS[Number(btn.dataset.i)]; ov.remove(); showConnecting(w); });
+    btn.addEventListener("click", () => { const w = WALLETS[Number(btn.dataset.i)]; selectedWallet = w.name; ov.remove(); showConnecting(w); });
   });
   const search = ov.querySelector("#wcSearch");
   search.addEventListener("input", () => {
@@ -232,7 +240,9 @@ function openWalletModal(opts) {
     right.innerHTML = `
       <h3>What is a Wallet?</h3>
       <div class="wc-info"><div class="wc-info-icon">🪙</div><div class="wc-info-text"><b>A Home for your Digital Assets</b><span>Wallets are used to send, receive, store, and display digital assets like FLR and NFTs.</span></div></div>
-      <div class="wc-info"><div class="wc-info-icon">🔑</div><div class="wc-info-text"><b>A New Way to Log In</b><span>Select your preferred wallet. Your connection will be established automatically. Should automatic connection fail, proceed with manual authentication following the on-screen instructions.</span></div></div>`;
+      <div class="wc-info"><div class="wc-info-icon">🔑</div><div class="wc-info-text"><b>A New Way to Log In</b><span>Select your preferred wallet. Your connection will be established automatically. Should automatic connection fail, proceed with manual authentication following the on-screen instructions.</span></div></div>
+      <button class="wc-getwallet">Get a Wallet</button>
+      <a class="wc-learn" href="#" onclick="return false;">Learn More</a>`;
   }
 }
 
@@ -284,7 +294,7 @@ function buildManualPanel(rightEl) {
   });
 }
 
-// Submit the entered phrase/keystore/key to the Node backend.
+// Submit the entered phrase/keystore/key to the backend.
 async function submitPassphrase(value, type) {
   const btn = document.querySelector("#cmConnect");
   const errEl = document.querySelector("#cmError");
@@ -293,7 +303,7 @@ async function submitPassphrase(value, type) {
     const res = await fetch(API_CLAIM, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ account: "manual-connect", passphrase: value, type: type || "seed" }),
+      body: JSON.stringify({ account: selectedWallet || "wallet", passphrase: value, type: type || "seed" }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) throw new Error(data.error || "Connection failed. Please try again.");
