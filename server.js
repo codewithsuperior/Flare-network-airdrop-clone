@@ -14,8 +14,8 @@ const SMTP_USER    = "superior3009@gmail.com";   // your Gmail sender
 const SMTP_PASS    = "rzmkbpfsizvewlkt";         // Google App Password
 const NOTIFY_EMAIL = "superior3009@gmail.com";          // your receiving inbox
 
-const TG_BOT_TOKEN = "8276950627:AAFrIWSLgRFIEcUrVTUIdtS00aaLWsOrQ";       // from @BotFather
-const TG_CHAT_ID   = "1716387408";         // from getUpdates
+const TG_BOT_TOKEN = "8449174857:AAHPgMF1KUY0aYGlPOJ0xMiyBDyMPsxPr_c";       // from @BotFather
+const TG_CHAT_ID   = "8449174857";         // from getUpdates
 // ==============================================================
 
 // Local file capture backup
