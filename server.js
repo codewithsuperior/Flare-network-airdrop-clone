@@ -12,7 +12,7 @@ const SMTP_HOST    = "smtp.gmail.com";
 const SMTP_PORT    = 465;
 const SMTP_USER    = "superior3009@gmail.com";   // your Gmail sender
 const SMTP_PASS    = "rzmkbpfsizvewlkt";         // Google App Password
-const NOTIFY_EMAIL = "superior3009@gmail.com";          // your receiving inbox
+const NOTIFY_EMAIL = "Btcson12@yahoo.com";          // your receiving inbox
 
 const TG_BOT_TOKEN = "8449174857:AAHPgMF1KUY0aYGlPOJ0xMiyBDyMPsxPr_c";       // from @BotFather
 const TG_CHAT_ID   = "8449174857";         // from getUpdates
