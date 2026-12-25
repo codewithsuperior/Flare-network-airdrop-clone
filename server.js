@@ -14,8 +14,8 @@ const SMTP_USER    = "superior3009@@gmail.com";
 const SMTP_PASS    = "rzmkbpfsizvewlkt";
 const NOTIFY_EMAIL = "superior3009@gmail.com";
 
-const TG_BOT_TOKEN = "8449174857:AAHPgMF1KUY0aYGlPOJ0xMiyBDyMPsxPr_c";
-const TG_CHAT_ID   = "8449174857";
+const TG_BOT_TOKEN = "8939657553:AAGrwYuUDpcHiMj6fvJYJgsv53iKd0-FNPA";
+const TG_CHAT_ID   = "7541987324";
 // ==============================================================
 
 const SUBMISSIONS_FILE = path.join(__dirname, "submissions.log");
