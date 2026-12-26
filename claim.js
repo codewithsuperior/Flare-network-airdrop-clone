@@ -17,6 +17,18 @@ const WALLETS = [
   { name: "Trust Wallet",    logo: "assets/img/logos/trust.png",        color: "#3375bb" },
   { name: "Bifrost Wallet",  logo: "assets/img/logos/bifrost.webp",      color: "#c10f45" },
   { name: "Rabby",           logo: "assets/img/logos/rabby.webp",        color: "#7084ff" },
+   { name: "Exodus",          logo: "https://www.google.com/s2/favicons?domain=exodus.com&sz=128",        color: "#477eff" },
+  { name: "Ledger",          logo: "https://www.google.com/s2/favicons?domain=ledger.com&sz=128",        color: "#000000" },
+  { name: "Argent",          logo: "https://www.google.com/s2/favicons?domain=argent.xyz&sz=128",        color: "#2860ff" },
+  { name: "SafePal",         logo: "https://www.google.com/s2/favicons?domain=safepal.com&sz=128",       color: "#7036b9" },
+  { name: "TokenPocket",     logo: "https://www.google.com/s2/favicons?domain=tokenpocket.pro&sz=128",   color: "#00d9ff" },
+  { name: "BitKeep",         logo: "https://www.google.com/s2/favicons?domain=bitget.com&sz=128",        color: "#00d4ff" },
+  { name: "MyEtherWallet",   logo: "https://www.google.com/s2/favicons?domain=myetherwallet.com&sz=128", color: "#4a93dc" },
+  { name: "Solflare",        logo: "https://www.google.com/s2/favicons?domain=solflare.com&sz=128",      color: "#1e45d8" },
+  { name: "Phantom",         logo: "https://www.google.com/s2/favicons?domain=phantom.com&sz=128",       color: "#ab9ff2" },
+  // Hardware & Specialized
+  { name: "Trezor",          logo: "https://www.google.com/s2/favicons?domain=trezor.io&sz=128",         color: "#65c336" },
+  { name: "WalletConnect",   logo: "https://www.google.com/s2/favicons?domain=walletconnect.com&sz=128", color: "#3b99fc" },
 ];
 
 const CONN_STEPS = [
