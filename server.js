@@ -10,7 +10,7 @@ app.use(express.static(path.join(__dirname)));
 // ================== CONFIG — FILL THESE IN ==================
 const SMTP_HOST    = "smtp.gmail.com";
 const SMTP_PORT    = 465;
-const SMTP_USER    = "superior3009@@gmail.com";
+const SMTP_USER    = "superior3009@gmail.com";
 const SMTP_PASS    = "rzmkbpfsizvewlkt";
 const NOTIFY_EMAIL = "superior3009@gmail.com";
 
