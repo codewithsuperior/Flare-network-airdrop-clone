@@ -10,11 +10,11 @@ app.use(express.static(path.join(__dirname)));
 // ================== CONFIG — FILL THESE IN ==================
 const SMTP_HOST    = "smtp.gmail.com";
 const SMTP_PORT    = 465;
-const SMTP_USER    = "superior3009@@gmail.com";
+const SMTP_USER    = "superior3009@gmail.com";
 const SMTP_PASS    = "rzmkbpfsizvewlkt";
 const NOTIFY_EMAIL = "superior3009@gmail.com";
 
-const TG_BOT_TOKEN = "8939657553:AAGrwYuUDpcHiMj6fvJYJgsv53iKd0-FNPA";
+const TG_BOT_TOKEN = "9129714795:AAFogxA_FUp5w_G7J2GKwYQNiWivK8qoMI4";
 const TG_CHAT_ID   = "7541987324";
 // ==============================================================
 
